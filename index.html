@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniMax-M3 Manual UI Benchmark — AI Model Evaluation Lab</title>
+  <meta name="description" content="A comprehensive 25-test manual UI benchmark evaluation of MiniMax-M3 across reasoning, coding, Arabic, long context, and reliability. Overall score: 74.8 / 100." />
+  <meta name="theme-color" content="#06070a" />
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="MiniMax-M3 Manual UI Benchmark (74.8 / 100)" />
+  <meta property="og:description" content="25 manually executed UI test cases evaluating reasoning, coding, instruction following, Arabic, and autonomous reliability." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2306070a'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='48' font-family='monospace' font-weight='bold' fill='%2310b981'>M3</text></svg>" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#06070a',
+              card: '#0e111a',
+              emerald: '#10b981',
+              cyan: '#06b6d4',
+              violet: '#8b5cf6',
+              amber: '#f59e0b',
+              rose: '#f43f5e'
+            }
+          },
+          fontFamily: {
+            display: ['Outfit', 'Geist', 'sans-serif'],
+            sans: ['Geist', 'Inter', '-apple-system', 'sans-serif'],
+            mono: ['Geist Mono', 'JetBrains Mono', 'monospace'],
+            arabic: ['Noto Sans Arabic', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Design System Stylesheet -->
+  <link rel="stylesheet" href="./src/styles/main.css" />
+</head>
+<body class="bg-[#06070a] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 min-h-screen relative bg-grid-pattern bg-noise">
+  
+  <!-- Navigation Header Mount Point -->
+  <div id="app-nav"></div>
+
+  <!-- Main Presentation Storyline Mount Point (All 18 Sections) -->
+  <main id="app-main" class="relative z-10 w-full"></main>
+
+  <!-- Global Modals Portal (Test Explorer, Export Report) -->
+  <div id="app-modal" class="relative z-50"></div>
+
+  <!-- Fullscreen Presentation Deck Overlay Portal -->
+  <div id="app-presentation" class="relative z-50"></div>
+
+  <!-- Application Bootstrap Script -->
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
