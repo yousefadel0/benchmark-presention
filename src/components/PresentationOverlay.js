@@ -79,7 +79,7 @@ export function renderPresentationOverlay(container, { lang = 'en', onClose }) {
     isAutoplay = !isAutoplay;
     const btn = document.getElementById('btn-pres-autoplay');
     if (isAutoplay) {
-      if (btn) btn.textContent = isArabic ? '⏸ إيقاف مؤقت' : '⏸ Pause';
+      if (btn) btn.textContent = isArabic ? '⏸ إيقاف' : '⏸ Pause';
       autoplayTimer = setInterval(() => {
         if (currentSlideIndex < PRESENTATION_SLIDES.length - 1) {
           nextSlide();
@@ -99,53 +99,53 @@ export function renderPresentationOverlay(container, { lang = 'en', onClose }) {
       <div id="pres-progress-fill" class="h-full bg-gradient-to-r from-emerald-500 via-cyan-400 to-emerald-400 transition-all duration-300 w-0"></div>
     </div>
 
-    <!-- Floating Presentation Control Bar -->
-    <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center space-x-3 rtl:space-x-reverse px-5 py-3 rounded-2xl bg-[#090b10]/95 backdrop-blur-2xl border border-white/[0.15] shadow-[0_20px_50px_rgba(0,0,0,0.9)] animate-slide-up">
+    <!-- Floating Presentation Control Bar (Responsive Safe Area) -->
+    <div class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center space-x-1.5 sm:space-x-3 rtl:space-x-reverse px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-[#090b10]/95 backdrop-blur-2xl border border-white/[0.15] shadow-[0_20px_50px_rgba(0,0,0,0.9)] max-w-[96vw] animate-slide-up">
       
       <!-- Prev Button -->
-      <button id="btn-pres-prev" class="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white transition-all disabled:opacity-30" title="Previous Slide (← / Backspace)">
+      <button id="btn-pres-prev" class="touch-target p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white transition-all disabled:opacity-30" title="Previous Slide (← / Backspace)">
         <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
       </button>
 
       <!-- Slide Title & Counter -->
-      <div class="flex items-center space-x-3 rtl:space-x-reverse px-2 border-x border-white/[0.1]">
-        <div class="text-xs font-display font-bold text-white max-w-[140px] sm:max-w-[220px] truncate" id="pres-slide-title">
+      <div class="flex items-center space-x-2 rtl:space-x-reverse px-2 border-x border-white/[0.1] min-w-0">
+        <div class="text-xs font-display font-bold text-white max-w-[100px] xs:max-w-[140px] sm:max-w-[200px] truncate" id="pres-slide-title">
           01 — Cover
         </div>
-        <span class="text-xs font-mono font-bold text-emerald-400" id="pres-counter">
+        <span class="text-xs font-mono font-bold text-emerald-400 shrink-0" id="pres-counter">
           01 / 29
         </span>
       </div>
 
       <!-- Next Button -->
-      <button id="btn-pres-next" class="p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white transition-all disabled:opacity-30" title="Next Slide (→ / Space)">
+      <button id="btn-pres-next" class="touch-target p-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-white transition-all disabled:opacity-30" title="Next Slide (→ / Space)">
         <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
       </button>
 
       <!-- Speaker Notes Toggle -->
-      <button id="btn-pres-notes" class="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white text-xs font-mono transition-all" title="Toggle Speaker Script (N)">
-        📝 ${isArabic ? 'الملاحظات' : 'Notes'}
+      <button id="btn-pres-notes" class="touch-target px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white text-xs font-mono transition-all" title="Toggle Speaker Script (N)">
+        📝 <span class="hidden xs:inline">${isArabic ? 'الملاحظات' : 'Notes'}</span>
       </button>
 
       <!-- Autoplay Toggle -->
-      <button id="btn-pres-autoplay" class="hidden sm:inline-block px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white text-xs font-mono transition-all">
+      <button id="btn-pres-autoplay" class="hidden md:inline-block px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 hover:text-white text-xs font-mono transition-all">
         ▶ ${isArabic ? 'تشغيل تلقائي' : 'Auto Play'}
       </button>
 
       <!-- Exit Button -->
-      <button id="btn-pres-exit" class="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 transition-all" title="Exit Presentation Mode (Esc)">
+      <button id="btn-pres-exit" class="touch-target p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 transition-all" title="Exit Presentation Mode (Esc)">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
 
     </div>
 
-    <!-- Speaker Notes Overlay Drawer -->
-    <div id="pres-notes-drawer" class="fixed top-20 right-6 rtl:right-auto rtl:left-6 z-50 w-96 max-w-[90vw] p-5 rounded-2xl bg-[#090b10]/98 backdrop-blur-2xl border border-emerald-500/30 shadow-2xl hidden animate-fade-in">
+    <!-- Speaker Notes Responsive Sheet / Drawer -->
+    <div id="pres-notes-drawer" class="fixed bottom-20 sm:bottom-auto sm:top-20 right-4 sm:right-6 rtl:right-auto rtl:left-4 sm:rtl:left-6 z-50 w-[min(380px,92vw)] p-4 sm:p-5 rounded-2xl bg-[#090b10]/98 backdrop-blur-2xl border border-emerald-500/30 shadow-2xl hidden animate-fade-in max-h-[60vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/[0.08]">
         <span class="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
           ${isArabic ? 'دليل وملاحظات مقدم العرض' : 'PRESENTER SPEAKER SCRIPT'}
         </span>
-        <button id="btn-close-notes" class="text-slate-400 hover:text-white text-base leading-none">&times;</button>
+        <button id="btn-close-notes" class="touch-target text-slate-400 hover:text-white text-lg leading-none p-1">&times;</button>
       </div>
 
       <div class="space-y-3 text-xs">

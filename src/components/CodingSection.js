@@ -22,10 +22,10 @@ export function renderCodingSection(container, { lang = 'en' }) {
 
       <!-- Headline -->
       <div class="mb-8">
-        <h2 class="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight leading-tight mb-3">
+        <h2 class="fluid-section-title font-display font-bold text-white tracking-tight mb-3">
           ${isArabic ? 'البرمجة نقطة قوة رئيسية في MiniMax-M3' : 'Coding Is a Strength'}
         </h2>
-        <p class="text-base text-slate-400 max-w-3xl leading-relaxed">
+        <p class="fluid-body max-w-3xl text-slate-400 leading-relaxed">
           ${isArabic 
             ? 'أظهر النموذج كفاءة عالية في التفكير الخوارزمي، وتصحيح أعطال التزامن، والتعامل مع الحالات الحدية عبر لغات Go و TypeScript و C++.'
             : 'MiniMax-M3 consistently demonstrated strong algorithmic reasoning, debugging, edge-case awareness, and implementation quality across Go, Python, and TypeScript.'}
@@ -33,7 +33,7 @@ export function renderCodingSection(container, { lang = 'en' }) {
       </div>
 
       <!-- Score Bar Highlights -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-8">
         ${codeTests.map(t => `
           <div class="glass-panel p-3.5 border-white/[0.08] hover:border-emerald-500/30 transition-all">
             <div class="flex items-center justify-between text-xs font-mono mb-1">
@@ -49,31 +49,31 @@ export function renderCodingSection(container, { lang = 'en' }) {
       <!-- Interactive Code Editor Visualizer -->
       <div class="glass-panel border-white/[0.1] rounded-2xl overflow-hidden shadow-2xl bg-[#090b10]">
         
-        <!-- Editor Header Bar -->
-        <div class="px-4 py-3 bg-[#0d1017] border-b border-white/[0.08] flex items-center justify-between">
-          <div class="flex items-center space-x-2 rtl:space-x-reverse">
-            <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
-            <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
-            <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
-            <span class="text-xs font-mono text-slate-400 ml-3 rtl:mr-3">Test #12: worker_pool_race_fix.go</span>
+        <!-- Editor Header Bar (Responsive Wrapping) -->
+        <div class="px-4 py-3 bg-[#0d1017] border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex items-center space-x-2 rtl:space-x-reverse min-w-0">
+            <div class="w-2.5 h-2.5 rounded-full bg-rose-500/80 shrink-0"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-amber-500/80 shrink-0"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-emerald-500/80 shrink-0"></div>
+            <span class="text-xs font-mono text-slate-400 ml-2 rtl:mr-2 truncate">Test #12: worker_pool_race_fix.go</span>
           </div>
 
           <!-- Interactive Tabs -->
-          <div class="flex items-center space-x-1.5 rtl:space-x-reverse" id="code-editor-tabs">
-            <button class="px-3 py-1 text-xs font-mono rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all tab-btn" data-tab="buggy">
-              ${isArabic ? '١. الكود المعيب (Deadlock)' : '1. Buggy Code (Deadlock)'}
+          <div class="flex items-center space-x-1.5 rtl:space-x-reverse overflow-x-auto pb-1 sm:pb-0" id="code-editor-tabs">
+            <button class="px-2.5 sm:px-3 py-1 text-xs font-mono rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all tab-btn shrink-0" data-tab="buggy">
+              ${isArabic ? '١. كود معيب (Deadlock)' : '1. Buggy Code (Deadlock)'}
             </button>
-            <button class="px-3 py-1 text-xs font-mono rounded-lg bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.06] transition-all tab-btn" data-tab="fixed">
-              ${isArabic ? '٢. تصحيح MiniMax-M3' : '2. MiniMax-M3 Fix'}
+            <button class="px-2.5 sm:px-3 py-1 text-xs font-mono rounded-lg bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.06] transition-all tab-btn shrink-0" data-tab="fixed">
+              ${isArabic ? '٢. تصحيح M3' : '2. MiniMax-M3 Fix'}
             </button>
-            <button class="px-3 py-1 text-xs font-mono rounded-lg bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.06] transition-all tab-btn" data-tab="testrunner">
-              ${isArabic ? '٣. تشغيل الاختبارات (12/12)' : '3. Run Unit Tests (12/12)'}
+            <button class="px-2.5 sm:px-3 py-1 text-xs font-mono rounded-lg bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.06] transition-all tab-btn shrink-0" data-tab="testrunner">
+              ${isArabic ? '٣. الاختبارات (12/12)' : '3. Tests (12/12 Pass)'}
             </button>
           </div>
         </div>
 
-        <!-- Code Display Area (Strictly LTR) -->
-        <div class="p-6 font-mono text-xs sm:text-sm overflow-x-auto min-h-[260px] bg-[#06070a]/90 code-block-ltr">
+        <!-- Code Display Area (Strictly LTR with Horizontal Scrolling) -->
+        <div class="p-4 sm:p-6 font-mono text-xs sm:text-sm overflow-x-auto min-h-[240px] bg-[#06070a]/90 code-block-ltr code-container">
           
           <!-- Tab 1: Buggy Code -->
           <div id="tab-content-buggy" class="space-y-1 leading-relaxed">
@@ -131,7 +131,7 @@ export function renderCodingSection(container, { lang = 'en' }) {
               <div class="text-slate-400 pl-4">--- PASS: TestWorkerPool_ThreadSanitizer_ZeroDataRaces (0.03s)</div>
             </div>
             <div class="p-3 rounded bg-emerald-950/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-between">
-              <span>PASS: ALL CONCURRENCY SUITES VERIFIED (Score: 30/30 - 100%)</span>
+              <span>PASS: ALL SUITES VERIFIED (30/30)</span>
               <span>⚡ 0 Data Races</span>
             </div>
           </div>
@@ -149,9 +149,9 @@ export function renderCodingSection(container, { lang = 'en' }) {
       const tab = btn.getAttribute('data-tab');
 
       container.querySelectorAll('.tab-btn').forEach(b => {
-        b.className = 'px-3 py-1 text-xs font-mono rounded-lg bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.06] transition-all tab-btn';
+        b.className = 'px-2.5 sm:px-3 py-1 text-xs font-mono rounded-lg bg-white/[0.04] text-slate-400 hover:text-white border border-white/[0.06] transition-all tab-btn shrink-0';
       });
-      btn.className = 'px-3 py-1 text-xs font-mono rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all tab-btn';
+      btn.className = 'px-2.5 sm:px-3 py-1 text-xs font-mono rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition-all tab-btn shrink-0';
 
       document.getElementById('tab-content-buggy')?.classList.add('hidden');
       document.getElementById('tab-content-fixed')?.classList.add('hidden');
